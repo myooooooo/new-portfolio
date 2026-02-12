@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 /* ============================================
    THE NEON CANVAS — Zineb Anssafou Portfolio
-   Aesthetic: Neon Cyberpunk × Y2K × Glassmorphism
+   v2 — BOLD / LISIBLE / Y2K GLOW
    ============================================ */
 
 @theme inline {
@@ -12,26 +12,27 @@
   --color-neon-purple: #BD00FF;
   --color-neon-yellow: #FFE156;
   --color-neon-green: #39FF14;
+  --color-neon-orange: #FF6B35;
 
-  --color-void: #06060C;
-  --color-void-light: #0A0A14;
-  --color-void-lighter: #12121F;
-  --color-void-surface: #1A1A2E;
+  --color-void: #0d0510;
+  --color-void-light: #130a1e;
+  --color-void-lighter: #1a1030;
+  --color-void-surface: #221840;
 
-  --color-glass: rgba(255, 255, 255, 0.04);
-  --color-glass-hover: rgba(255, 255, 255, 0.08);
-  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-hover: rgba(255, 255, 255, 0.10);
+  --color-glass-border: rgba(255, 255, 255, 0.10);
 
-  --color-text-primary: #F0F0F5;
-  --color-text-secondary: #8888AA;
-  --color-text-muted: #555577;
+  --color-text-primary: #F2F0FF;
+  --color-text-secondary: #A099C0;
+  --color-text-muted: #6B6190;
 
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Syne", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
-/* ---- Base Reset ---- */
+/* ---- Base ---- */
 * {
   cursor: none !important;
 }
@@ -45,84 +46,95 @@ body {
   background: var(--color-void);
   color: var(--color-text-primary);
   font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: rgba(255, 45, 149, 0.4);
+  background: rgba(255, 45, 149, 0.45);
   color: #fff;
 }
 
-/* ---- Scrollbar Y2K ---- */
+/* ---- Scrollbar ---- */
 ::-webkit-scrollbar {
   width: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: var(--color-void);
 }
-
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--color-neon-pink), var(--color-neon-purple));
   border-radius: 3px;
 }
 
-/* ---- Glassmorphism Utility ---- */
+/* ---- Glass v2 — visible, warm, glowy ---- */
 .glass {
-  background: var(--color-glass);
-  backdrop-filter: blur(20px) saturate(1.5);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  border: 1px solid var(--color-glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid rgba(189, 0, 255, 0.12);
+  border-radius: 24px;
 }
 
 .glass-strong {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(40px) saturate(1.8);
   -webkit-backdrop-filter: blur(40px) saturate(1.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 45, 149, 0.18);
+  border-radius: 24px;
 }
 
-/* ---- Neon Glow Effects ---- */
+/* ---- Neon Glow — cranked up ---- */
 .neon-glow-pink {
   box-shadow:
-    0 0 15px rgba(255, 45, 149, 0.3),
-    0 0 45px rgba(255, 45, 149, 0.1),
-    inset 0 0 15px rgba(255, 45, 149, 0.05);
+    0 0 20px rgba(255, 45, 149, 0.35),
+    0 0 60px rgba(255, 45, 149, 0.15),
+    0 0 120px rgba(255, 45, 149, 0.05),
+    inset 0 0 20px rgba(255, 45, 149, 0.06);
 }
 
 .neon-glow-cyan {
   box-shadow:
-    0 0 15px rgba(0, 240, 255, 0.3),
-    0 0 45px rgba(0, 240, 255, 0.1),
-    inset 0 0 15px rgba(0, 240, 255, 0.05);
+    0 0 20px rgba(0, 240, 255, 0.35),
+    0 0 60px rgba(0, 240, 255, 0.15),
+    0 0 120px rgba(0, 240, 255, 0.05),
+    inset 0 0 20px rgba(0, 240, 255, 0.06);
 }
 
 .neon-glow-purple {
   box-shadow:
-    0 0 15px rgba(189, 0, 255, 0.3),
-    0 0 45px rgba(189, 0, 255, 0.1),
-    inset 0 0 15px rgba(189, 0, 255, 0.05);
+    0 0 20px rgba(189, 0, 255, 0.35),
+    0 0 60px rgba(189, 0, 255, 0.15),
+    0 0 120px rgba(189, 0, 255, 0.05),
+    inset 0 0 20px rgba(189, 0, 255, 0.06);
 }
 
 .neon-text-pink {
-  text-shadow: 0 0 10px rgba(255, 45, 149, 0.6), 0 0 40px rgba(255, 45, 149, 0.2);
+  text-shadow:
+    0 0 10px rgba(255, 45, 149, 0.7),
+    0 0 40px rgba(255, 45, 149, 0.3),
+    0 0 80px rgba(255, 45, 149, 0.1);
 }
 
 .neon-text-cyan {
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 40px rgba(0, 240, 255, 0.2);
+  text-shadow:
+    0 0 10px rgba(0, 240, 255, 0.7),
+    0 0 40px rgba(0, 240, 255, 0.3),
+    0 0 80px rgba(0, 240, 255, 0.1);
 }
 
-/* ---- Animated Grid Background ---- */
+/* ---- Grid BG ---- */
 .grid-bg {
   background-image:
-    linear-gradient(rgba(255, 45, 149, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 45, 149, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
+    linear-gradient(rgba(189, 0, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(189, 0, 255, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
 }
 
-/* ---- Scanline Overlay ---- */
+/* ---- Scanlines (subtle) ---- */
 .scanlines::after {
   content: "";
   position: absolute;
@@ -130,43 +142,84 @@ body {
   background: repeating-linear-gradient(
     0deg,
     transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
+    transparent 3px,
+    rgba(0, 0, 0, 0.015) 3px,
+    rgba(0, 0, 0, 0.015) 6px
   );
   pointer-events: none;
   z-index: 50;
 }
 
-/* ---- Gradient Text ---- */
+/* ---- Gradient Text v2 — BOLD ---- */
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-neon-pink), var(--color-neon-purple), var(--color-neon-cyan));
+  background: linear-gradient(135deg, var(--color-neon-pink) 0%, var(--color-neon-purple) 50%, var(--color-neon-cyan) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-warm {
-  background: linear-gradient(135deg, var(--color-neon-pink), var(--color-neon-yellow));
+  background: linear-gradient(135deg, var(--color-neon-pink) 0%, var(--color-neon-yellow) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* ---- Pulse Animation ---- */
+/* ---- Section glow backgrounds ---- */
+.section-glow-pink {
+  position: relative;
+}
+.section-glow-pink::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: -10%;
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(255, 45, 149, 0.08), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.section-glow-cyan {
+  position: relative;
+}
+.section-glow-cyan::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(0, 240, 255, 0.06), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.section-glow-purple {
+  position: relative;
+}
+.section-glow-purple::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 60%;
+  height: 80%;
+  background: radial-gradient(ellipse, rgba(189, 0, 255, 0.06), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---- Animations ---- */
 @keyframes neon-pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
+  50% { opacity: 0.6; }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes glow-rotate {
-  0% { filter: hue-rotate(0deg); }
-  100% { filter: hue-rotate(360deg); }
+  50% { transform: translateY(-12px); }
 }
 
 @keyframes shimmer {
@@ -182,30 +235,19 @@ body {
   animation: float 6s ease-in-out infinite;
 }
 
-.animate-glow-rotate {
-  animation: glow-rotate 10s linear infinite;
-}
-
 .animate-shimmer {
   background-size: 200% auto;
   animation: shimmer 3s linear infinite;
 }
 
-/* ---- RPG Bar Fills ---- */
-@keyframes fill-bar {
-  from { width: 0%; }
-}
-
-.rpg-bar-fill {
-  animation: fill-bar 1.5s ease-out forwards;
-}
-
-/* ---- Bento Item Hover ---- */
+/* ---- Bento Item — rounder, glowier ---- */
 .bento-item {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 24px;
 }
 
 .bento-item:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 45, 149, 0.3);
+  transform: translateY(-4px);
+  border-color: rgba(255, 45, 149, 0.25);
+  box-shadow: 0 8px 40px rgba(255, 45, 149, 0.08);
 }

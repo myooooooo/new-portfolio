@@ -39,7 +39,7 @@ function NowPlayingWidget() {
       layout
       data-cursor="pointer"
       onClick={() => setIsExpanded(!isExpanded)}
-      className="glass group relative overflow-hidden rounded-2xl"
+      className="glass group relative overflow-hidden"
       whileHover={{ scale: 1.02 }}
     >
       {/* Animated gradient bar */}
@@ -47,54 +47,47 @@ function NowPlayingWidget() {
 
       <div className="p-4">
         <div className="flex items-center gap-3">
-          {/* Album art placeholder */}
           <div className="relative">
             <motion.div
               animate={isPlaying ? { rotate: 360 } : {}}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-neon-pink/20 to-neon-purple/20"
+              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-neon-pink/20 to-neon-purple/20"
             >
               <span className="text-lg">🎵</span>
             </motion.div>
             {isPlaying && (
-              <div className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-void bg-neon-green" />
+              <div className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-void bg-neon-green shadow-[0_0_6px_rgba(57,255,20,0.6)]" />
             )}
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate font-display text-xs font-medium text-text-primary">
+            <p className="truncate font-display text-sm font-semibold text-text-primary">
               {tracks[trackIndex].title}
             </p>
-            <p className="truncate font-mono text-[9px] text-text-muted">
+            <p className="truncate font-mono text-xs text-text-muted">
               {tracks[trackIndex].artist}
             </p>
           </div>
 
-          {/* Play/Pause */}
           <button
             data-cursor="pointer"
             onClick={(e) => {
               e.stopPropagation();
               setIsPlaying(!isPlaying);
             }}
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-glass-border transition-colors hover:border-neon-pink/30 hover:bg-neon-pink/5"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-glass-border transition-colors hover:border-neon-pink/30 hover:bg-neon-pink/5"
           >
             {isPlaying ? (
               <div className="flex gap-0.5">
-                <div className="h-2.5 w-0.5 rounded-full bg-neon-pink" />
-                <div className="h-2.5 w-0.5 rounded-full bg-neon-pink" />
+                <div className="h-3 w-0.5 rounded-full bg-neon-pink" />
+                <div className="h-3 w-0.5 rounded-full bg-neon-pink" />
               </div>
             ) : (
-              <div className="ml-0.5 border-y-[4px] border-l-[7px] border-y-transparent border-l-neon-pink" />
+              <div className="ml-0.5 border-y-[5px] border-l-[8px] border-y-transparent border-l-neon-pink" />
             )}
           </button>
         </div>
 
-        {/* Equalizer bars */}
         <AnimatePresence>
           {isExpanded && (
             <motion.div
@@ -103,15 +96,13 @@ function NowPlayingWidget() {
               exit={{ height: 0, opacity: 0 }}
               className="mt-3 flex items-end justify-center gap-0.5 overflow-hidden"
             >
-              {[...Array(20)].map((_, i) => (
+              {[...Array(16)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="w-1 rounded-full bg-neon-pink/40"
+                  className="w-1.5 rounded-full bg-neon-pink/40"
                   animate={
                     isPlaying
-                      ? {
-                          height: [4, Math.random() * 20 + 4, 4],
-                        }
+                      ? { height: [4, Math.random() * 24 + 4, 4] }
                       : { height: 4 }
                   }
                   transition={{
@@ -126,8 +117,8 @@ function NowPlayingWidget() {
         </AnimatePresence>
       </div>
 
-      <div className="absolute top-2 right-2">
-        <span className="font-mono text-[8px] uppercase tracking-widest text-text-muted">
+      <div className="absolute top-2.5 right-3">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
           Now Playing
         </span>
       </div>
@@ -151,15 +142,15 @@ function VibeGeneratorWidget() {
   return (
     <motion.div
       data-cursor="pointer"
-      className="glass overflow-hidden rounded-2xl p-4"
+      className="glass overflow-hidden p-4"
       whileHover={{ scale: 1.02 }}
     >
       <div className="mb-3 flex items-center justify-between">
-        <span className="font-mono text-[8px] uppercase tracking-widest text-text-muted">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
           Daily Vibe
         </span>
         <div
-          className="h-1.5 w-1.5 rounded-full animate-pulse"
+          className="h-2 w-2 rounded-full animate-pulse"
           style={{ background: currentVibe.color }}
         />
       </div>
@@ -180,7 +171,7 @@ function VibeGeneratorWidget() {
             {currentVibe.emoji}
           </motion.div>
           <p
-            className="font-display text-sm font-semibold"
+            className="font-display text-sm font-bold"
             style={{ color: currentVibe.color }}
           >
             {currentVibe.text}
@@ -192,7 +183,7 @@ function VibeGeneratorWidget() {
         data-cursor="pointer"
         onClick={generateVibe}
         disabled={isSpinning}
-        className="w-full rounded-lg border border-glass-border bg-void-surface/40 py-1.5 font-mono text-[9px] uppercase tracking-widest text-text-secondary transition-all hover:border-neon-pink/30 hover:text-neon-pink disabled:opacity-50"
+        className="w-full rounded-xl border border-glass-border bg-void-surface/30 py-2 font-mono text-xs uppercase tracking-widest text-text-secondary transition-all hover:border-neon-pink/30 hover:text-neon-pink disabled:opacity-50"
       >
         {isSpinning ? "Generating..." : "New Vibe ✦"}
       </button>
@@ -219,15 +210,15 @@ function TimeWidget() {
   }, []);
 
   return (
-    <div className="glass overflow-hidden rounded-2xl p-4">
-      <span className="font-mono text-[8px] uppercase tracking-widest text-text-muted">
+    <div className="glass overflow-hidden p-4">
+      <span className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
         Local Time
       </span>
       <div className="mt-2 font-mono text-2xl font-light tracking-wider text-text-primary">
         {time}
       </div>
-      <div className="mt-1 font-mono text-[9px] text-text-muted">
-        Paris, France 🇫🇷
+      <div className="mt-1 font-mono text-xs text-text-muted">
+        Paris, France
       </div>
     </div>
   );
@@ -238,16 +229,14 @@ export default function FloatingWidgets() {
 
   return (
     <>
-      {/* Toggle button */}
       <button
         data-cursor="pointer"
         onClick={() => setIsVisible(!isVisible)}
-        className="fixed right-4 bottom-4 z-[90] flex h-10 w-10 items-center justify-center rounded-full glass text-sm transition-transform hover:scale-110"
+        className="fixed right-4 bottom-4 z-[90] flex h-11 w-11 items-center justify-center rounded-2xl glass text-sm transition-transform hover:scale-110"
       >
         {isVisible ? "✕" : "✦"}
       </button>
 
-      {/* Widgets sidebar */}
       <AnimatePresence>
         {isVisible && (
           <motion.div
@@ -255,7 +244,7 @@ export default function FloatingWidgets() {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 300, opacity: 0 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed right-4 top-20 z-[80] hidden w-56 space-y-3 lg:block"
+            className="fixed right-4 top-22 z-[80] hidden w-60 space-y-3 lg:block"
           >
             <NowPlayingWidget />
             <VibeGeneratorWidget />

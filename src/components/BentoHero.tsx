@@ -8,17 +8,17 @@ const stagger = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.3 },
+    transition: { staggerChildren: 0.1, delayChildren: 0.4 },
   },
 };
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 40, scale: 0.95 },
+  hidden: { opacity: 0, y: 50, scale: 0.95 },
   show: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
@@ -35,50 +35,54 @@ export default function BentoHero() {
     <section
       ref={ref}
       id="hero"
-      className="scanlines relative min-h-screen overflow-hidden px-4 pt-24 pb-16 md:px-8 lg:px-16"
+      className="scanlines section-glow-pink relative min-h-screen overflow-hidden px-5 pt-28 pb-20 md:px-10 lg:px-20"
     >
-      {/* Animated gradient background */}
-      <motion.div
-        className="absolute inset-0 -z-10"
-        style={{ y: bgY }}
-      >
+      {/* Multi-layer background */}
+      <motion.div className="absolute inset-0 -z-10" style={{ y: bgY }}>
         <div className="grid-bg absolute inset-0" />
+        {/* Mouse-reactive glow */}
         <div
-          className="absolute inset-0 opacity-40 transition-all duration-700"
+          className="absolute inset-0 opacity-50 transition-all duration-500"
           style={{
-            background: `radial-gradient(800px circle at ${mouse.x}px ${mouse.y}px, rgba(255,45,149,0.07), transparent 50%)`,
+            background: `radial-gradient(900px circle at ${mouse.x}px ${mouse.y}px, rgba(255,45,149,0.1), transparent 50%)`,
           }}
         />
-        <div className="absolute top-1/4 -left-32 h-96 w-96 rounded-full bg-neon-purple/5 blur-3xl" />
-        <div className="absolute top-1/3 -right-32 h-96 w-96 rounded-full bg-neon-cyan/5 blur-3xl" />
+        {/* Ambient orbs */}
+        <div className="absolute top-[10%] -left-40 h-[500px] w-[500px] rounded-full bg-neon-purple/8 blur-[120px]" />
+        <div className="absolute top-[30%] -right-40 h-[500px] w-[500px] rounded-full bg-neon-cyan/6 blur-[120px]" />
+        <div className="absolute bottom-[10%] left-1/3 h-[400px] w-[400px] rounded-full bg-neon-pink/6 blur-[100px]" />
       </motion.div>
 
       {/* Content */}
       <div className="mx-auto max-w-7xl">
-        {/* Title Section */}
+        {/* Title Section — MASSIVE */}
         <motion.div
-          initial={{ opacity: 0, y: 60 }}
+          initial={{ opacity: 0, y: 80 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 md:mb-16"
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-16 md:mb-20"
         >
-          <div className="mb-4 flex items-center gap-3">
-            <div className="h-px w-12 bg-neon-pink" />
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-neon-pink">
+          <div className="mb-6 flex items-center gap-4">
+            <div className="h-px w-16 bg-gradient-to-r from-neon-pink to-transparent" />
+            <span className="font-mono text-sm uppercase tracking-[0.3em] text-neon-pink">
               Digital Designer & Visual Storyteller
             </span>
           </div>
-          <h1 className="font-display text-5xl leading-[0.95] font-light tracking-tight md:text-7xl lg:text-8xl">
-            <span className="block text-text-primary">Zineb</span>
-            <span className="gradient-text block font-semibold">
+
+          <h1 className="font-display leading-[0.9] tracking-tight">
+            <span className="block text-7xl font-bold text-text-primary md:text-8xl lg:text-[9rem]">
+              Zineb
+            </span>
+            <span className="gradient-text neon-text-pink block text-7xl font-extrabold md:text-8xl lg:text-[9rem]">
               Anssafou
             </span>
           </h1>
-          <p className="mt-6 max-w-lg font-body text-base leading-relaxed text-text-secondary md:text-lg">
+
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-text-secondary md:text-xl">
             Crafting digital experiences at the intersection of
-            <span className="text-neon-pink"> art</span>,
-            <span className="text-neon-cyan"> code</span> &
-            <span className="text-neon-purple"> storytelling</span>.
+            <span className="font-semibold text-neon-pink"> art</span>,
+            <span className="font-semibold text-neon-cyan"> code</span> &
+            <span className="font-semibold text-neon-purple"> storytelling</span>.
           </p>
         </motion.div>
 
@@ -87,37 +91,38 @@ export default function BentoHero() {
           variants={stagger}
           initial="hidden"
           animate="show"
-          className="grid auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[200px] md:grid-cols-4 md:gap-4 lg:auto-rows-[220px]"
+          className="grid auto-rows-[200px] grid-cols-2 gap-4 md:auto-rows-[220px] md:grid-cols-4 md:gap-5 lg:auto-rows-[240px]"
         >
           {/* Featured Work — Large */}
           <motion.a
             variants={fadeUp}
             href="#projects"
             data-cursor="visor"
-            className="bento-item glass group relative col-span-2 row-span-2 overflow-hidden rounded-2xl"
+            className="bento-item glass group relative col-span-2 row-span-2 overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-neon-pink/10 via-transparent to-neon-purple/10 transition-opacity duration-500 group-hover:opacity-100 opacity-50" />
-            <div className="relative flex h-full flex-col justify-between p-6 md:p-8">
+            {/* Inner glow */}
+            <div className="absolute inset-0 bg-gradient-to-br from-neon-pink/12 via-transparent to-neon-purple/12 opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="relative flex h-full flex-col justify-between p-7 md:p-9">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-neon-pink">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-neon-pink">
                   Featured Project
                 </span>
-                <h2 className="mt-2 font-display text-2xl font-semibold text-text-primary md:text-3xl">
+                <h2 className="mt-3 font-display text-3xl font-bold text-text-primary md:text-4xl lg:text-5xl">
                   Myo Racer
                 </h2>
-                <p className="mt-1 text-sm text-text-secondary">
+                <p className="mt-2 text-base text-text-secondary">
                   Semi-realistic character design — Cyberpunk racing universe
                 </p>
               </div>
-              {/* Decorative layers preview */}
-              <div className="relative mt-4 flex items-end gap-4">
+              {/* Layer chips */}
+              <div className="mt-6 flex items-end justify-between">
                 <div className="flex gap-2">
                   {["BG", "MID", "FG", "FX"].map((layer, i) => (
                     <motion.div
                       key={layer}
-                      className="flex h-8 items-center rounded-md border border-glass-border bg-void-surface/60 px-3 font-mono text-[9px] uppercase tracking-wider text-text-muted"
+                      className="flex h-9 items-center rounded-xl border border-glass-border bg-void-surface/50 px-4 font-mono text-xs uppercase tracking-wider text-text-muted"
                       whileHover={{
-                        y: -4,
+                        y: -6,
                         borderColor: "rgba(255,45,149,0.4)",
                         color: "#FF2D95",
                       }}
@@ -127,72 +132,62 @@ export default function BentoHero() {
                     </motion.div>
                   ))}
                 </div>
-                <motion.div
-                  className="ml-auto font-mono text-xs text-neon-pink opacity-0 group-hover:opacity-100"
-                  initial={false}
-                  transition={{ duration: 0.3 }}
-                >
-                  View layers →
-                </motion.div>
+                <span className="font-mono text-sm text-neon-pink opacity-0 transition-opacity group-hover:opacity-100">
+                  Explore →
+                </span>
               </div>
             </div>
-            {/* Corner decoration */}
-            <div className="absolute top-4 right-4 h-3 w-3 rounded-full border border-neon-pink/40 bg-neon-pink/20 animate-neon-pulse" />
+            <div className="absolute top-5 right-5 h-3.5 w-3.5 rounded-full border-2 border-neon-pink/50 bg-neon-pink/25 animate-neon-pulse" />
           </motion.a>
 
           {/* Skills Card */}
           <motion.div
             variants={fadeUp}
             data-cursor="pointer"
-            className="bento-item glass group relative overflow-hidden rounded-2xl p-5 md:p-6"
+            className="bento-item glass group relative overflow-hidden p-6 md:p-7"
           >
-            <span className="font-mono text-[10px] uppercase tracking-widest text-neon-cyan">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-neon-cyan">
               Core Tools
             </span>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {[
-                "Procreate",
-                "Figma",
-                "After Effects",
-                "Python",
-                "React",
-                "Blender",
-              ].map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full border border-glass-border bg-void-surface/40 px-2.5 py-1 font-mono text-[10px] text-text-secondary transition-colors hover:border-neon-cyan/30 hover:text-neon-cyan"
-                >
-                  {skill}
-                </span>
-              ))}
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Procreate", "Figma", "After Effects", "Python", "React", "Blender"].map(
+                (skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-xl border border-glass-border bg-void-surface/40 px-3 py-1.5 font-mono text-xs text-text-secondary transition-all hover:border-neon-cyan/30 hover:text-neon-cyan hover:shadow-[0_0_12px_rgba(0,240,255,0.15)]"
+                  >
+                    {skill}
+                  </span>
+                )
+              )}
             </div>
-            <div className="absolute -bottom-4 -right-4 h-24 w-24 rounded-full bg-neon-cyan/5 blur-2xl transition-opacity group-hover:opacity-100 opacity-0" />
+            <div className="absolute -bottom-6 -right-6 h-32 w-32 rounded-full bg-neon-cyan/8 blur-3xl transition-opacity group-hover:opacity-100 opacity-0" />
           </motion.div>
 
           {/* Status Card */}
           <motion.div
             variants={fadeUp}
-            className="bento-item glass group relative overflow-hidden rounded-2xl p-5 md:p-6"
+            className="bento-item glass group relative overflow-hidden p-6 md:p-7"
           >
-            <span className="font-mono text-[10px] uppercase tracking-widest text-neon-green">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-neon-green">
               Status
             </span>
-            <div className="mt-3 flex items-center gap-2">
-              <div className="h-2.5 w-2.5 animate-pulse rounded-full bg-neon-green shadow-[0_0_8px_rgba(57,255,20,0.6)]" />
-              <span className="text-sm text-text-primary">
+            <div className="mt-4 flex items-center gap-3">
+              <div className="h-3 w-3 animate-pulse rounded-full bg-neon-green shadow-[0_0_12px_rgba(57,255,20,0.7)]" />
+              <span className="text-base font-medium text-text-primary">
                 Open for opportunities
               </span>
             </div>
-            <div className="mt-4 space-y-2">
-              <div className="flex items-center justify-between font-mono text-[10px]">
+            <div className="mt-5 space-y-2.5">
+              <div className="flex items-center justify-between font-mono text-xs">
                 <span className="text-text-muted">Location</span>
-                <span className="text-text-secondary">France 🇫🇷</span>
+                <span className="text-text-secondary">France</span>
               </div>
-              <div className="flex items-center justify-between font-mono text-[10px]">
+              <div className="flex items-center justify-between font-mono text-xs">
                 <span className="text-text-muted">Education</span>
                 <span className="text-text-secondary">BUT MMI 2</span>
               </div>
-              <div className="flex items-center justify-between font-mono text-[10px]">
+              <div className="flex items-center justify-between font-mono text-xs">
                 <span className="text-text-muted">Age</span>
                 <span className="text-text-secondary">19</span>
               </div>
@@ -203,23 +198,23 @@ export default function BentoHero() {
           <motion.div
             variants={fadeUp}
             data-cursor="pointer"
-            className="bento-item glass group relative overflow-hidden rounded-2xl p-5 md:p-6"
+            className="bento-item glass group relative overflow-hidden p-6 md:p-7"
           >
-            <span className="font-mono text-[10px] uppercase tracking-widest text-neon-yellow">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-neon-yellow">
               Achievement
             </span>
-            <div className="mt-3">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-neon-yellow/10 text-xl">
+            <div className="mt-4">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-neon-yellow/10 text-2xl shadow-[0_0_20px_rgba(255,225,86,0.15)]">
                 🏆
               </div>
-              <h3 className="mt-2 font-display text-sm font-semibold text-text-primary">
-                Trophées NSI
+              <h3 className="mt-3 font-display text-lg font-bold text-text-primary">
+                Trophees NSI
               </h3>
-              <p className="mt-0.5 text-xs text-text-secondary">
-                Lauréate nationale — Python
+              <p className="mt-1 text-sm text-text-secondary">
+                Laureate nationale — Python
               </p>
             </div>
-            <div className="absolute -bottom-2 -right-2 h-20 w-20 rounded-full bg-neon-yellow/5 blur-2xl" />
+            <div className="absolute -bottom-4 -right-4 h-28 w-28 rounded-full bg-neon-yellow/6 blur-3xl" />
           </motion.div>
 
           {/* Community Card */}
@@ -227,47 +222,47 @@ export default function BentoHero() {
             variants={fadeUp}
             href="#stats"
             data-cursor="pointer"
-            className="bento-item glass group relative overflow-hidden rounded-2xl p-5 md:p-6"
+            className="bento-item glass group relative overflow-hidden p-6 md:p-7"
           >
-            <span className="font-mono text-[10px] uppercase tracking-widest text-neon-purple">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-neon-purple">
               Community
             </span>
-            <div className="mt-3">
-              <div className="font-display text-3xl font-bold text-text-primary">
+            <div className="mt-4">
+              <div className="font-display text-4xl font-extrabold text-text-primary md:text-5xl">
                 10k<span className="text-neon-purple">+</span>
               </div>
-              <p className="mt-1 text-xs text-text-secondary">
+              <p className="mt-2 text-sm text-text-secondary">
                 Community members managed
               </p>
             </div>
-            <div className="absolute bottom-3 right-4 flex -space-x-2">
+            <div className="absolute bottom-4 right-5 flex -space-x-2.5">
               {[...Array(4)].map((_, i) => (
                 <div
                   key={i}
-                  className="h-6 w-6 rounded-full border-2 border-void-surface"
+                  className="h-8 w-8 rounded-full border-2 border-void-surface"
                   style={{
                     background: `linear-gradient(135deg, ${
                       ["#FF2D95", "#00F0FF", "#BD00FF", "#FFE156"][i]
-                    }40, ${
+                    }50, ${
                       ["#FF2D95", "#00F0FF", "#BD00FF", "#FFE156"][i]
-                    }10)`,
+                    }15)`,
                   }}
                 />
               ))}
             </div>
           </motion.a>
 
-          {/* Creative Quote / Vibe */}
+          {/* Creative Quote */}
           <motion.div
             variants={fadeUp}
-            className="bento-item glass group relative col-span-2 overflow-hidden rounded-2xl p-5 md:p-6"
+            className="bento-item glass group relative col-span-2 overflow-hidden p-6 md:p-8"
           >
             <div className="flex h-full flex-col justify-between">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-text-muted">
                   Creative Philosophy
                 </span>
-                <blockquote className="mt-3 font-display text-lg leading-snug font-light text-text-primary md:text-xl">
+                <blockquote className="mt-4 font-display text-2xl leading-snug font-medium text-text-primary md:text-3xl">
                   &ldquo;Every pixel is a brushstroke,
                   <br />
                   every line of code is a{" "}
@@ -277,9 +272,9 @@ export default function BentoHero() {
                   .&rdquo;
                 </blockquote>
               </div>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="h-px flex-1 bg-gradient-to-r from-neon-pink/30 to-transparent" />
-                <span className="font-mono text-[9px] uppercase tracking-widest text-text-muted">
+              <div className="mt-6 flex items-center gap-4">
+                <div className="h-px flex-1 bg-gradient-to-r from-neon-pink/40 to-transparent" />
+                <span className="font-mono text-xs uppercase tracking-widest text-text-muted">
                   Zineb A. — 2026
                 </span>
               </div>
@@ -292,18 +287,18 @@ export default function BentoHero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        transition={{ delay: 2.5 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2"
       >
         <motion.div
-          animate={{ y: [0, 8, 0] }}
+          animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="flex flex-col items-center gap-2"
+          className="flex flex-col items-center gap-3"
         >
-          <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-text-muted">
+          <span className="font-mono text-xs uppercase tracking-[0.3em] text-text-muted">
             Scroll
           </span>
-          <div className="h-8 w-px bg-gradient-to-b from-neon-pink/60 to-transparent" />
+          <div className="h-10 w-px bg-gradient-to-b from-neon-pink/60 to-transparent" />
         </motion.div>
       </motion.div>
     </section>

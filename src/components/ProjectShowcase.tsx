@@ -1,7 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  AnimatePresence,
+} from "framer-motion";
+import { useMousePosition } from "@/hooks/useMousePosition";
 
 interface Project {
   id: string;
@@ -74,46 +80,48 @@ const projects: Project[] = [
 
 function ParallaxLayers({
   project,
-  scrollProgress,
+  mouseX,
+  mouseY,
 }: {
   project: Project;
-  scrollProgress: number;
+  mouseX: number;
+  mouseY: number;
 }) {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-xl">
+    <div className="relative h-full w-full overflow-hidden rounded-2xl">
       {project.layers.map((layer, i) => {
-        const offset = (scrollProgress - 0.5) * layer.depth * 100;
+        const offsetX = (mouseX - 0.5) * layer.depth * 30;
+        const offsetY = (mouseY - 0.5) * layer.depth * 20;
         return (
           <motion.div
             key={layer.name}
-            className="absolute inset-0 flex items-center justify-center"
-            style={{
-              y: offset,
-              zIndex: i,
-            }}
+            className="absolute inset-0"
+            animate={{ x: offsetX, y: offsetY }}
+            transition={{ type: "spring", damping: 30, stiffness: 150 }}
+            style={{ zIndex: i }}
           >
             <div
-              className="h-full w-full rounded-xl"
+              className="h-full w-full rounded-2xl"
               style={{
-                background: `linear-gradient(${135 + i * 30}deg, ${layer.color}15, ${layer.color}05)`,
-                border: `1px solid ${layer.color}20`,
+                background: `linear-gradient(${135 + i * 30}deg, ${layer.color}20, ${layer.color}08)`,
+                border: `1px solid ${layer.color}25`,
               }}
             />
             {/* Layer label */}
             <div
-              className="absolute bottom-3 left-3 flex items-center gap-2 rounded-md px-2 py-1"
+              className="absolute bottom-4 left-4 flex items-center gap-2 rounded-xl px-3 py-1.5"
               style={{
-                background: `${layer.color}10`,
-                border: `1px solid ${layer.color}20`,
+                background: `${layer.color}12`,
+                border: `1px solid ${layer.color}25`,
               }}
             >
               <div
-                className="h-1.5 w-1.5 rounded-full"
+                className="h-2 w-2 rounded-full"
                 style={{ background: layer.color }}
               />
               <span
-                className="font-mono text-[9px] uppercase tracking-wider"
-                style={{ color: `${layer.color}CC` }}
+                className="font-mono text-xs uppercase tracking-wider"
+                style={{ color: `${layer.color}DD` }}
               >
                 {layer.name}
               </span>
@@ -128,61 +136,60 @@ function ParallaxLayers({
 export default function ProjectShowcase() {
   const containerRef = useRef<HTMLElement>(null);
   const [activeProject, setActiveProject] = useState(0);
+  const mouse = useMousePosition();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
   });
 
-  const parallax = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const headerY = useTransform(scrollYProgress, [0, 0.3], [80, 0]);
+  const headerOpacity = useTransform(scrollYProgress, [0, 0.2], [0, 1]);
 
   return (
     <section
       ref={containerRef}
       id="projects"
-      className="relative px-4 py-24 md:px-8 lg:px-16"
+      className="section-glow-cyan relative px-5 py-32 md:px-10 lg:px-20"
     >
-      {/* Dynamic background glow based on active project */}
+      {/* Dynamic background glow */}
       <div
-        className="absolute inset-0 -z-10 opacity-20 transition-colors duration-1000"
+        className="absolute inset-0 -z-10 opacity-30 transition-all duration-1000"
         style={{
-          background: `radial-gradient(ellipse at 50% 50%, ${projects[activeProject].color}10, transparent 70%)`,
+          background: `radial-gradient(ellipse 80% 60% at 50% 40%, ${projects[activeProject].color}12, transparent 70%)`,
         }}
       />
 
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1400px]">
         {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="mb-16"
+          style={{ y: headerY, opacity: headerOpacity }}
+          className="mb-20"
         >
-          <div className="mb-4 flex items-center gap-3">
-            <div className="h-px w-12 bg-neon-cyan" />
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-neon-cyan">
+          <div className="mb-6 flex items-center gap-4">
+            <div className="h-px w-16 bg-gradient-to-r from-neon-cyan to-transparent" />
+            <span className="font-mono text-sm uppercase tracking-[0.3em] text-neon-cyan">
               Selected Works
             </span>
           </div>
-          <h2 className="font-display text-4xl font-light tracking-tight text-text-primary md:text-5xl lg:text-6xl">
+          <h2 className="font-display text-5xl font-bold tracking-tight text-text-primary md:text-6xl lg:text-8xl">
             The{" "}
-            <span className="font-semibold gradient-text">Neon Canvas</span>
+            <span className="gradient-text">Neon Canvas</span>
           </h2>
-          <p className="mt-4 max-w-xl text-text-secondary">
-            Each piece is crafted layer by layer on Procreate. Hover to
-            decompose the layers and explore the creative process.
+          <p className="mt-6 max-w-2xl text-lg text-text-secondary">
+            Each piece is crafted layer by layer on Procreate. Move your mouse
+            to decompose the layers and explore the creative process.
           </p>
         </motion.div>
 
-        {/* Project Selector Tabs */}
-        <div className="mb-8 flex gap-2 overflow-x-auto pb-2">
+        {/* Project Tabs */}
+        <div className="mb-10 flex gap-3 overflow-x-auto pb-2">
           {projects.map((project, i) => (
             <button
               key={project.id}
               data-cursor="pointer"
               onClick={() => setActiveProject(i)}
-              className={`group flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all ${
+              className={`group flex items-center gap-2.5 whitespace-nowrap rounded-2xl px-5 py-3 font-mono text-sm uppercase tracking-wider transition-all ${
                 activeProject === i
                   ? "glass-strong text-text-primary"
                   : "text-text-muted hover:text-text-secondary"
@@ -191,17 +198,21 @@ export default function ProjectShowcase() {
                 activeProject === i
                   ? {
                       borderColor: `${project.color}40`,
-                      boxShadow: `0 0 20px ${project.color}10`,
+                      boxShadow: `0 0 30px ${project.color}15`,
                     }
                   : {}
               }
             >
               <div
-                className="h-2 w-2 rounded-full transition-colors"
+                className="h-2.5 w-2.5 rounded-full transition-all"
                 style={{
                   background:
                     activeProject === i ? project.color : "transparent",
-                  border: `1px solid ${project.color}60`,
+                  border: `2px solid ${project.color}60`,
+                  boxShadow:
+                    activeProject === i
+                      ? `0 0 8px ${project.color}60`
+                      : "none",
                 }}
               />
               {project.title}
@@ -209,120 +220,151 @@ export default function ProjectShowcase() {
           ))}
         </div>
 
-        {/* Active Project Display */}
+        {/* Active Project — IMMERSIVE LAYOUT */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeProject}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5 }}
-            className="grid gap-6 md:grid-cols-2"
+            transition={{ duration: 0.6 }}
           >
-            {/* Layer Decomposition Viewer */}
-            <div
-              data-cursor="visor"
-              className="glass relative aspect-square overflow-hidden rounded-2xl md:aspect-auto md:min-h-[500px]"
-            >
-              <motion.div className="h-full w-full p-4">
-                <ParallaxLayers
-                  project={projects[activeProject]}
-                  scrollProgress={parallax.get()}
-                />
-              </motion.div>
-
-              {/* Layer count badge */}
-              <div className="absolute top-4 right-4 flex items-center gap-2 rounded-full border border-glass-border bg-void/80 px-3 py-1.5 backdrop-blur-md">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
-                  Layers
-                </span>
+            {/* Giant Title + Category */}
+            <div className="mb-8">
+              <div className="mb-3 flex items-center gap-3">
                 <span
-                  className="font-mono text-xs font-bold"
-                  style={{ color: projects[activeProject].color }}
+                  className="rounded-2xl px-4 py-1.5 font-mono text-xs uppercase tracking-wider"
+                  style={{
+                    color: projects[activeProject].color,
+                    background: `${projects[activeProject].color}15`,
+                    border: `1px solid ${projects[activeProject].color}30`,
+                  }}
                 >
-                  {projects[activeProject].layers.length}
-                </span>
-              </div>
-            </div>
-
-            {/* Project Info */}
-            <div className="flex flex-col justify-between py-2">
-              <div>
-                <div className="mb-1 flex items-center gap-2">
-                  <span
-                    className="rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider"
-                    style={{
-                      color: projects[activeProject].color,
-                      background: `${projects[activeProject].color}15`,
-                      border: `1px solid ${projects[activeProject].color}30`,
-                    }}
-                  >
-                    {projects[activeProject].category}
-                  </span>
-                </div>
-                <h3 className="mt-3 font-display text-3xl font-semibold text-text-primary md:text-4xl">
-                  {projects[activeProject].title}
-                </h3>
-                <p className="mt-1 text-sm text-text-muted">
-                  {projects[activeProject].subtitle}
-                </p>
-                <p className="mt-6 leading-relaxed text-text-secondary">
-                  {projects[activeProject].description}
-                </p>
-              </div>
-
-              {/* Layer Stack */}
-              <div className="mt-8">
-                <span className="mb-3 block font-mono text-[10px] uppercase tracking-widest text-text-muted">
-                  Layer Composition
-                </span>
-                <div className="space-y-2">
-                  {projects[activeProject].layers.map((layer, i) => (
-                    <motion.div
-                      key={layer.name}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.1 }}
-                      className="glass flex items-center gap-3 rounded-lg p-3"
-                    >
-                      <div
-                        className="h-3 w-3 rounded-sm"
-                        style={{ background: layer.color }}
-                      />
-                      <span className="flex-1 font-mono text-xs text-text-secondary">
-                        {layer.name}
-                      </span>
-                      <div className="h-1 w-16 overflow-hidden rounded-full bg-void-surface">
-                        <motion.div
-                          className="h-full rounded-full"
-                          style={{ background: layer.color }}
-                          initial={{ width: 0 }}
-                          animate={{ width: `${layer.depth * 100}%` }}
-                          transition={{ delay: 0.3 + i * 0.1, duration: 0.8 }}
-                        />
-                      </div>
-                      <span className="font-mono text-[9px] text-text-muted">
-                        z:{i}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Tools */}
-              <div className="mt-6 flex items-center gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
-                  Tools:
+                  {projects[activeProject].category}
                 </span>
                 <div className="flex gap-2">
                   {projects[activeProject].tools.map((tool) => (
                     <span
                       key={tool}
-                      className="rounded-full border border-glass-border bg-void-surface/40 px-3 py-1 font-mono text-[10px] text-text-secondary"
+                      className="rounded-xl border border-glass-border bg-void-surface/30 px-3 py-1.5 font-mono text-xs text-text-muted"
                     >
                       {tool}
                     </span>
                   ))}
+                </div>
+              </div>
+              <h3
+                className="font-display text-5xl font-extrabold tracking-tight md:text-7xl lg:text-8xl"
+                style={{
+                  color: projects[activeProject].color,
+                  textShadow: `0 0 40px ${projects[activeProject].color}30`,
+                }}
+              >
+                {projects[activeProject].title}
+              </h3>
+              <p className="mt-2 font-mono text-base text-text-muted">
+                {projects[activeProject].subtitle}
+              </p>
+            </div>
+
+            {/* Main viewer — 80%+ width */}
+            <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+              {/* Parallax Viewer — dominant */}
+              <div
+                data-cursor="visor"
+                className="glass neon-glow-pink relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[600px]"
+              >
+                <div className="h-full w-full p-5">
+                  <ParallaxLayers
+                    project={projects[activeProject]}
+                    mouseX={mouse.normalizedX}
+                    mouseY={mouse.normalizedY}
+                  />
+                </div>
+
+                {/* Layer count badge */}
+                <div
+                  className="absolute top-5 right-5 flex items-center gap-2.5 rounded-2xl border bg-void/80 px-4 py-2 backdrop-blur-md"
+                  style={{
+                    borderColor: `${projects[activeProject].color}25`,
+                  }}
+                >
+                  <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
+                    Layers
+                  </span>
+                  <span
+                    className="font-mono text-base font-bold"
+                    style={{ color: projects[activeProject].color }}
+                  >
+                    {projects[activeProject].layers.length}
+                  </span>
+                </div>
+
+                {/* Hint */}
+                <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-2xl border border-glass-border bg-void/60 px-4 py-2 backdrop-blur-md">
+                  <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-neon-cyan" />
+                  <span className="font-mono text-xs text-text-muted">
+                    Move mouse to explore layers
+                  </span>
+                </div>
+              </div>
+
+              {/* Sidebar — info + layer stack */}
+              <div className="flex flex-col gap-5">
+                {/* Description */}
+                <div className="glass p-6">
+                  <span className="mb-3 block font-mono text-xs uppercase tracking-[0.2em] text-text-muted">
+                    About this piece
+                  </span>
+                  <p className="text-base leading-relaxed text-text-secondary">
+                    {projects[activeProject].description}
+                  </p>
+                </div>
+
+                {/* Layer Stack */}
+                <div className="glass flex-1 p-6">
+                  <span className="mb-4 block font-mono text-xs uppercase tracking-[0.2em] text-text-muted">
+                    Layer Composition
+                  </span>
+                  <div className="space-y-2.5">
+                    {projects[activeProject].layers.map((layer, i) => (
+                      <motion.div
+                        key={layer.name}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.1 }}
+                        className="flex items-center gap-3 rounded-xl border border-glass-border bg-void-surface/20 p-3"
+                      >
+                        <div
+                          className="h-4 w-4 rounded-md"
+                          style={{
+                            background: layer.color,
+                            boxShadow: `0 0 8px ${layer.color}50`,
+                          }}
+                        />
+                        <span className="flex-1 font-mono text-sm text-text-secondary">
+                          {layer.name}
+                        </span>
+                        <div className="h-1.5 w-20 overflow-hidden rounded-full bg-void-surface">
+                          <motion.div
+                            className="h-full rounded-full"
+                            style={{ background: layer.color }}
+                            initial={{ width: 0 }}
+                            animate={{
+                              width: `${layer.depth * 100}%`,
+                            }}
+                            transition={{
+                              delay: 0.3 + i * 0.1,
+                              duration: 0.8,
+                            }}
+                          />
+                        </div>
+                        <span className="font-mono text-xs text-text-muted">
+                          z:{i}
+                        </span>
+                      </motion.div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

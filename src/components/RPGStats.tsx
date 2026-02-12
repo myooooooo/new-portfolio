@@ -74,7 +74,7 @@ const stats: Stat[] = [
 const achievements: Achievement[] = [
   {
     title: "NSI Champion",
-    description: "Lauréate des Trophées NSI — Python",
+    description: "Laureate des Trophees NSI — Python",
     icon: "🏆",
     rarity: "legendary",
     unlocked: true,
@@ -110,7 +110,7 @@ const achievements: Achievement[] = [
 ];
 
 const rarityColors = {
-  common: { bg: "#8888AA", border: "#8888AA" },
+  common: { bg: "#A099C0", border: "#A099C0" },
   rare: { bg: "#00F0FF", border: "#00F0FF" },
   epic: { bg: "#BD00FF", border: "#BD00FF" },
   legendary: { bg: "#FFE156", border: "#FFE156" },
@@ -123,67 +123,71 @@ function StatBar({ stat, index }: { stat: Stat; index: number }) {
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, x: -30 }}
+      initial={{ opacity: 0, x: -40 }}
       animate={isInView ? { opacity: 1, x: 0 } : {}}
-      transition={{ delay: index * 0.1, duration: 0.6 }}
+      transition={{ delay: index * 0.1, duration: 0.7 }}
       className="group"
     >
-      <div className="mb-2 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-sm">{stat.icon}</span>
-          <span className="font-display text-sm font-medium text-text-primary">
+      <div className="mb-2.5 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <span className="text-lg">{stat.icon}</span>
+          <span className="font-display text-base font-semibold text-text-primary">
             {stat.label}
           </span>
-          <span className="hidden font-mono text-[9px] text-text-muted group-hover:inline">
+          <span className="hidden text-sm text-text-muted group-hover:inline">
             — {stat.description}
           </span>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <span
-            className="font-mono text-xs font-bold"
+            className="font-mono text-base font-bold"
             style={{ color: stat.color }}
           >
             {stat.value}
           </span>
-          <span className="font-mono text-[9px] text-text-muted">
+          <span className="font-mono text-xs text-text-muted">
             / {stat.maxValue}
           </span>
         </div>
       </div>
 
-      {/* Bar container */}
-      <div className="relative h-3 overflow-hidden rounded-full bg-void-surface">
-        {/* Animated fill */}
+      {/* Bar — thicker */}
+      <div className="relative h-4 overflow-hidden rounded-full bg-void-surface">
         <motion.div
           className="absolute inset-y-0 left-0 rounded-full"
           style={{
-            background: `linear-gradient(90deg, ${stat.color}CC, ${stat.color})`,
-            boxShadow: `0 0 12px ${stat.color}40`,
+            background: `linear-gradient(90deg, ${stat.color}BB, ${stat.color})`,
+            boxShadow: `0 0 16px ${stat.color}50, inset 0 1px 0 rgba(255,255,255,0.15)`,
           }}
           initial={{ width: 0 }}
           animate={isInView ? { width: `${stat.value}%` } : { width: 0 }}
-          transition={{ delay: 0.3 + index * 0.1, duration: 1.2, ease: "easeOut" }}
+          transition={{
+            delay: 0.3 + index * 0.1,
+            duration: 1.2,
+            ease: "easeOut",
+          }}
         />
-        {/* Shimmer effect */}
+        {/* Shimmer */}
         <motion.div
           className="absolute inset-y-0 left-0 rounded-full"
           style={{
-            background: `linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%)`,
+            background:
+              "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.25) 50%, transparent 100%)",
             width: `${stat.value}%`,
           }}
           initial={{ x: "-100%" }}
           animate={isInView ? { x: "100%" } : {}}
           transition={{
             delay: 1 + index * 0.1,
-            duration: 1,
+            duration: 0.8,
             ease: "easeInOut",
           }}
         />
-        {/* Tick marks */}
+        {/* Ticks */}
         {[25, 50, 75].map((tick) => (
           <div
             key={tick}
-            className="absolute top-0 bottom-0 w-px bg-void/30"
+            className="absolute top-0 bottom-0 w-px bg-void/40"
             style={{ left: `${tick}%` }}
           />
         ))}
@@ -193,36 +197,32 @@ function StatBar({ stat, index }: { stat: Stat; index: number }) {
 }
 
 export default function RPGStats() {
-  const ref = useRef<HTMLElement>(null);
-
   return (
-    <section ref={ref} id="stats" className="relative px-4 py-24 md:px-8 lg:px-16">
-      {/* Background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-neon-purple/[0.02] to-transparent" />
-      </div>
-
+    <section
+      id="stats"
+      className="section-glow-purple relative px-5 py-32 md:px-10 lg:px-20"
+    >
       <div className="mx-auto max-w-7xl">
         {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
-          className="mb-16"
+          className="mb-20"
         >
-          <div className="mb-4 flex items-center gap-3">
-            <div className="h-px w-12 bg-neon-purple" />
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-neon-purple">
+          <div className="mb-6 flex items-center gap-4">
+            <div className="h-px w-16 bg-gradient-to-r from-neon-purple to-transparent" />
+            <span className="font-mono text-sm uppercase tracking-[0.3em] text-neon-purple">
               Character Stats
             </span>
           </div>
-          <h2 className="font-display text-4xl font-light tracking-tight text-text-primary md:text-5xl lg:text-6xl">
+          <h2 className="font-display text-5xl font-bold tracking-tight text-text-primary md:text-6xl lg:text-8xl">
             Level{" "}
-            <span className="font-semibold gradient-text">19</span>{" "}
-            <span className="text-text-muted">Designer</span>
+            <span className="gradient-text">19</span>{" "}
+            <span className="text-text-muted font-medium">Designer</span>
           </h2>
-          <p className="mt-4 max-w-xl text-text-secondary">
+          <p className="mt-6 max-w-2xl text-lg text-text-secondary">
             Stats dynamically tracked. XP earned through real projects,
             competitions and community building.
           </p>
@@ -231,57 +231,65 @@ export default function RPGStats() {
         <div className="grid gap-8 lg:grid-cols-5">
           {/* Stats Bars */}
           <div className="lg:col-span-3">
-            <div className="glass rounded-2xl p-6 md:p-8">
+            <div className="glass p-7 md:p-9">
               {/* Player card header */}
-              <div className="mb-6 flex items-center gap-4 border-b border-glass-border pb-6">
+              <div className="mb-8 flex items-center gap-5 border-b border-glass-border pb-8">
                 <div className="relative">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-neon-pink to-neon-purple text-2xl">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-neon-pink to-neon-purple text-3xl shadow-[0_0_30px_rgba(255,45,149,0.3)]">
                     ✦
                   </div>
-                  <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-void-surface font-mono text-[8px] font-bold text-neon-yellow ring-2 ring-void">
+                  <div className="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-void-surface font-mono text-[10px] font-bold text-neon-yellow ring-2 ring-void">
                     19
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-semibold text-text-primary">
+                  <h3 className="font-display text-xl font-bold text-text-primary">
                     Zineb Anssafou
                   </h3>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
+                  <p className="font-mono text-xs uppercase tracking-widest text-text-muted">
                     Class: Digital Designer × Visual Storyteller
                   </p>
                 </div>
-                <div className="ml-auto hidden items-center gap-2 rounded-full border border-neon-green/20 bg-neon-green/5 px-3 py-1 md:flex">
-                  <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-neon-green" />
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-neon-green">
+                <div className="ml-auto hidden items-center gap-2 rounded-2xl border border-neon-green/20 bg-neon-green/5 px-4 py-2 md:flex">
+                  <div className="h-2 w-2 animate-pulse rounded-full bg-neon-green shadow-[0_0_8px_rgba(57,255,20,0.6)]" />
+                  <span className="font-mono text-xs uppercase tracking-wider text-neon-green">
                     Online
                   </span>
                 </div>
               </div>
 
               {/* Stat bars */}
-              <div className="space-y-5">
+              <div className="space-y-6">
                 {stats.map((stat, i) => (
                   <StatBar key={stat.label} stat={stat} index={i} />
                 ))}
               </div>
 
               {/* XP Bar */}
-              <div className="mt-8 border-t border-glass-border pt-6">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
+              <div className="mt-10 border-t border-glass-border pt-7">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="font-mono text-xs uppercase tracking-widest text-text-muted">
                     Total XP
                   </span>
-                  <span className="font-mono text-xs text-neon-pink">
+                  <span className="font-mono text-sm font-semibold text-neon-pink">
                     14,280 / 20,000 XP
                   </span>
                 </div>
-                <div className="relative h-2 overflow-hidden rounded-full bg-void-surface">
+                <div className="relative h-3 overflow-hidden rounded-full bg-void-surface">
                   <motion.div
                     className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan"
+                    style={{
+                      boxShadow:
+                        "0 0 20px rgba(255,45,149,0.3), 0 0 40px rgba(189,0,255,0.15)",
+                    }}
                     initial={{ width: 0 }}
                     whileInView={{ width: "71.4%" }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.5, duration: 1.5, ease: "easeOut" }}
+                    transition={{
+                      delay: 0.5,
+                      duration: 1.5,
+                      ease: "easeOut",
+                    }}
                   />
                 </div>
               </div>
@@ -290,11 +298,11 @@ export default function RPGStats() {
 
           {/* Achievements */}
           <div className="lg:col-span-2">
-            <div className="glass rounded-2xl p-6 md:p-8">
-              <h3 className="mb-1 font-display text-lg font-semibold text-text-primary">
+            <div className="glass p-7 md:p-9">
+              <h3 className="mb-2 font-display text-xl font-bold text-text-primary">
                 Achievements
               </h3>
-              <p className="mb-6 font-mono text-[10px] uppercase tracking-widest text-text-muted">
+              <p className="mb-7 font-mono text-xs uppercase tracking-widest text-text-muted">
                 {achievements.filter((a) => a.unlocked).length} /{" "}
                 {achievements.length} unlocked
               </p>
@@ -310,14 +318,14 @@ export default function RPGStats() {
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.1 }}
                       data-cursor="pointer"
-                      className={`group relative flex items-center gap-3 rounded-xl p-3 transition-all ${
+                      className={`group relative flex items-center gap-4 rounded-2xl p-4 transition-all ${
                         achievement.unlocked
-                          ? "glass hover:bg-glass-hover"
-                          : "opacity-40"
+                          ? "border border-glass-border bg-void-surface/20 hover:bg-glass-hover"
+                          : "opacity-35"
                       }`}
                     >
                       <div
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg"
+                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xl"
                         style={{
                           background: achievement.unlocked
                             ? `${colors.bg}15`
@@ -327,17 +335,20 @@ export default function RPGStats() {
                               ? `${colors.border}30`
                               : "rgba(255,255,255,0.05)"
                           }`,
+                          boxShadow: achievement.unlocked
+                            ? `0 0 12px ${colors.bg}15`
+                            : "none",
                         }}
                       >
                         {achievement.icon}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="truncate font-display text-sm font-medium text-text-primary">
+                          <span className="truncate font-display text-base font-semibold text-text-primary">
                             {achievement.title}
                           </span>
                           <span
-                            className="shrink-0 rounded-full px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-wider"
+                            className="shrink-0 rounded-lg px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider"
                             style={{
                               color: colors.bg,
                               background: `${colors.bg}15`,
@@ -346,7 +357,7 @@ export default function RPGStats() {
                             {achievement.rarity}
                           </span>
                         </div>
-                        <p className="mt-0.5 truncate text-xs text-text-muted">
+                        <p className="mt-0.5 truncate text-sm text-text-muted">
                           {achievement.description}
                         </p>
                       </div>
